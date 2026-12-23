@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Murmur music player</title>
+<meta name="claude:search" content="Murmur, a working music player app. Swipe animated album covers, watch full-screen visuals that move with the music, play along on tuned pads, record a loop, change speed and tone, mix in rain or waves, set a sleep timer, and build playlists. Comes with five original instrumental tracks and takes your own audio files. A Spotify tab searches Spotify, saves songs and makes playlists. Similar to a streaming app's now-playing screen with a music visualizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="app">
+<div id="back"></div><div id="wash"></div><canvas id="amb" aria-hidden="true"></canvas>
+<main id="player">
+<header><h1><svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 1C6 1 1 5 1 10c0 3 2 5.600 5 7l-1 4 5-3c8 1 15-2 15-8S20 1 13 1Z"/><g id="logo" stroke="#0a1c50" stroke-width="2.200" stroke-linecap="round"><path d="M8 8v4"/><path d="M13 6v8"/><path d="M18 8v4"/></g></svg>Murmur</h1><span id="from"></span><button id="cm" aria-label="Song options" data-i="more"></button></header>
+<div id="stage"><div id="covers" tabindex="0" aria-label="Covers. Swipe to change song, tap for visuals, double tap to favorite"></div><svg id="big" class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 20.500C5 15.500 2.500 12 2.500 8.500A5 5 0 0 1 12 6.200a5 5 0 0 1 9.500 2.300c0 3.500-2.500 7-9.500 12Z"/></svg></div>
+<div class="w">
+<div class="ttl"><div><h2 id="t"></h2><p id="a"></p></div><button class="heart" id="fav" aria-label="Favorite" aria-pressed="false" data-i="heart"></button></div>
+<div class="wave"><div id="w1"></div><div id="w2"></div><span id="ab" hidden></span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song"></div>
+<div class="time"><span id="now">0:00</span><span id="info"></span><span id="dur">0:00</span></div>
+<div class="ctl"><button class="s" id="shuf" aria-label="Shuffle what plays next" data-i="shuffle"></button><button id="prev" aria-label="Previous" data-i="prev"></button><span id="pw"><button id="play" aria-label="Play"></button></span><button id="next" aria-label="Next" data-i="next"></button><button class="s" id="rep"><b hidden>1</b></button></div>
+<div class="dock"><button id="openv" data-i="visual">Visuals</button><button id="openj" data-i="jam">Jam</button><button id="opens" data-i="sound">Sound</button><button id="openq" data-i="queue">Queue</button></div>
+</div></main>
+
+<section id="q" class="sheet" aria-label="Queue and library">
+<div class="sh"><h2 id="qt">Up next</h2><button class="x" aria-label="Close" data-i="down"></button></div>
+<div class="tabs"><button class="pill" id="tq">Up next</button><button class="pill" id="tl">Library</button><button class="pill" id="ts">Spotify</button></div>
+<div id="lib"><input id="find" type="search" placeholder="Search songs" aria-label="Search songs" autocomplete="off"><div class="pills" id="chips"></div><div id="plbar"></div></div>
+<ul id="list"></ul>
+<div id="spot" hidden></div>
+<div id="mini"><i id="mbar"></i><img id="mi" alt=""><button class="o" id="mo" aria-label="Back to player"><div><strong id="mt"></strong><br><span id="ma"></span></div></button><button id="mp" aria-label="Play"></button></div>
+</section></div>
+
+<div id="scrim"></div>
+<section id="snd" class="sheet" aria-label="Sound"><div class="sh"><h2>Sound</h2><button class="x" aria-label="Close" data-i="down"></button></div><div class="body">
+<h3 style="margin-top:4px">Speed <span id="rv"></span></h3><div class="pills" id="rates"></div><div class="pills" style="margin-top:8px"><button class="pill" id="tape" aria-pressed="true">Change pitch too</button></div>
+<h3>Tone</h3><div class="pills" id="eqs"></div>
+<h3>Mix in</h3><div id="mixes"></div>
+<h3>Sleep timer <span id="slv"></span></h3><div class="pills" id="sleeps"></div>
+<h3>Repeat a section <span id="abv"></span></h3><div class="pills"><button class="pill" id="aa">Start here</button><button class="pill" id="bb">End here</button><button class="pill" id="cc">Clear</button></div>
+<h3>Motion</h3><div class="pills" id="motions"></div>
+</div></section>
+
+<section id="jam" class="sheet" aria-label="Jam"><div class="sh"><h2>Jam</h2><span><button id="jp" aria-label="Play"></button><button class="x" aria-label="Close" data-i="down"></button></span></div><div class="body">
+<p class="hint" style="margin:0 0 12px">Tap along. Every pad fits the song that's playing.</p>
+<div class="pills" id="ins"></div><div id="pads"></div>
+<div class="jr"><button class="pill" id="loop">Record a loop</button><button class="pill" id="echo" aria-pressed="true">Echo</button></div>
+<div class="jr"><button class="pill" id="kd" aria-label="Key down">−</button><strong id="kn"></strong><button class="pill" id="ku" aria-label="Key up">+</button><button class="pill" id="km"></button></div>
+</div></section>
+
+<section id="menu" class="sheet" aria-label="Song options"><div class="sh"><h2 id="mh"></h2><button class="x" aria-label="Close" data-i="down"></button></div><div class="body" id="mb"></div></section>
+
+<section id="viz" aria-label="Visuals"><canvas id="vc"></canvas><div class="vt"><button id="vx" aria-label="Close visuals" data-i="down"></button><button id="vf" aria-label="Full screen" data-i="full"></button></div>
+<div class="vb"><h2 id="vn"></h2><p id="va"></p><div class="ctl"><button id="v1" aria-label="Previous" data-i="prev"></button><button id="v2" aria-label="Play"></button><button id="v3" aria-label="Next" data-i="next"></button></div><div class="pills" id="vs"></div></div></section>
+
+<dialog id="dlg"><form method="dialog"><h2 id="dt"></h2><input id="di" maxlength="60" autocomplete="off" aria-labelledby="dt"><div><button class="pill" value="no" formnovalidate>Cancel</button><button class="pill ok" value="ok">Save</button></div></form></dialog>
+<div id="msg" role="status"></div>
+<audio id="au" preload="auto" playsinline></audio>
+<script src="art.js"></script><script src="app.js"></script><script src="jam.js"></script><script src="viz.js"></script><script src="spotify-web.js"></script><script>boot()</script>
+</body></html>
