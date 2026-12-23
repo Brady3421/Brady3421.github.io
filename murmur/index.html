@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://sdk.scdn.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.scdn.co https://*.spotifycdn.com; media-src 'self' blob:; connect-src 'self' https://api.spotify.com https://accounts.spotify.com https://*.spotify.com wss://*.spotify.com https://*.scdn.co; frame-src https://sdk.scdn.co; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Murmur music player</title>
-<meta name="claude:search" content="Murmur, a working music player app. Swipe animated album covers, watch full-screen visuals that move with the music, play along on tuned pads, record a loop, change speed and tone, mix in rain or waves, set a sleep timer, and build playlists. Comes with five original instrumental tracks and takes your own audio files. A Spotify tab searches Spotify, saves songs and makes playlists. Similar to a streaming app's now-playing screen with a music visualizer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head><body>
@@ -53,5 +55,5 @@
 <dialog id="dlg"><form method="dialog"><h2 id="dt"></h2><input id="di" maxlength="60" autocomplete="off" aria-labelledby="dt"><div><button class="pill" value="no" formnovalidate>Cancel</button><button class="pill ok" value="ok">Save</button></div></form></dialog>
 <div id="msg" role="status"></div>
 <audio id="au" preload="auto" playsinline></audio>
-<script src="art.js"></script><script src="app.js"></script><script src="jam.js"></script><script src="viz.js"></script><script src="spotify-web.js"></script><script>boot()</script>
+<script src="art.js"></script><script src="app.js"></script><script src="jam.js"></script><script src="viz.js"></script><script src="spotify-web.js"></script><script src="start.js"></script>
 </body></html>

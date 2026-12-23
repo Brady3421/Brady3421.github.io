@@ -5,6 +5,7 @@ const SCOPES='streaming user-read-email user-read-private user-read-playback-sta
 const REDIR=location.origin+location.pathname.replace(/index\.html$/,''),AUTH='https://accounts.spotify.com/',API='https://api.spotify.com/v1';
 const LS={get:k=>{try{return localStorage.getItem('murmur-sp-'+k)}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem('murmur-sp-'+k):localStorage.setItem('murmur-sp-'+k,v)}catch{}}};
 const cid=()=>CLIENT_ID||LS.get('cid')||'';let tok=null;try{tok=JSON.parse(LS.get('tok'))}catch{}
+if(tok&&Date.now()-(+LS.get('used')||Date.now())>2592e6){tok=null;LS.set('tok',null)}LS.set('used',Date.now());
 const keepTok=j=>{tok=j&&{a:j.access_token,r:j.refresh_token||tok?.r,e:Date.now()+(j.expires_in-60)*1000};LS.set('tok',tok&&JSON.stringify(tok))};
 const fail=(code,message)=>Object.assign(new Error(message||code),{code});
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
